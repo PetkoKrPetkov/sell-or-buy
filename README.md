@@ -1,36 +1,96 @@
-Setup Information
+# Sell-or-Buy (Angular CRUD App)
 
-Server Setup: Install all dependencies in the server folder by running "npm i", then start it with "npm start". 
-Client Setup: Install all dependencies in the client (sell-or-buy) folder by running "npm i", and start by running "ng serve". 
-Database Requirement: MongoDB needs to be installed.
-Access: Open http://localhost:4200 in your browser.
-Please note that the project is not yet finished and is under development!
+Full-stack web application built with **Angular**, **Node.js/Express**, and **MongoDB**.  
+Provides authentication, CRUD functionalities, form validation, and error handling.  
 
-Public Section: For unauthenticated users, the project provides the following features:
+⚠️ *Note: The project is currently under development and not yet complete.*
 
-Home Page: http://localhost:4200/home-page
-Login Page: http://localhost:4200/auth/login
-Register Page: http://localhost:4200/auth/register
+---
 
-Private Section: For authenticated users, the project offers the following functionalities:
+## Installation
 
-Catalog Page: http://localhost:4200/catalog
-Authenticated Users see all records.
-Create Record Page: http://localhost:4200/create
-Authenticated Users can create a record
-Profile Page: http://localhost:4200/auth/profile
-Users can view their email and any records they have created.
-Details Page: http://localhost:4200/catalog/:id
-Users can see detailed information about a record.
-If the user owns the record, they see buttons for editing and deleting.
-Edit Record Page: http://localhost:4200/catalog/:id/edit
-Users who own the record can edit the information for a given record.
-Upon pressing the "Delete" button, if the user owns the record, it will be deleted.
+Follow these steps to run the project locally:
 
-Data Validation
+### Server
 
-To ensure the validity of the entered data, the project utilizes the built-in form validation capabilities in Angular. This includes field requirements, minimum and maximum length for text fields, and others.
+1. Navigate to the server directory:
+    ```sh
+    cd server
+    ```
+2. Install dependencies:
+    ```sh
+    npm install
+    ```
+3. Start the server:
+    ```sh
+    npm start
+    ```
 
-Error Handling
+### Client
 
-In case of an error returned from the server, users will receive an appropriate error message, aiding them in understanding the issue and taking necessary actions.
+1. Navigate to the client directory:
+    ```sh
+    cd client/sell-or-buy
+    ```
+2. Install dependencies:
+    ```sh
+    npm install
+    ```
+3. Start the client application:
+    ```sh
+    ng serve
+    ```
+The application will be available at [http://localhost:4200](http://localhost:4200).
+
+### Database
+
+1. Make sure **MongoDB** is installed and running locally.  
+2. Default configuration expects:
+    ```sh
+    mongodb://localhost:27017
+    ```
+
+---
+
+## Application Overview
+
+### Public Section (Unauthenticated Users)
+- **Home Page** → `/home-page`
+- **Login Page** → `/auth/login`
+- **Register Page** → `/auth/register`
+
+### Private Section (Authenticated Users)
+- **Catalog Page** → `/catalog` – Displays all records  
+- **Create Record Page** → `/create` – Authenticated users can create a record  
+- **Profile Page** → `/auth/profile` – Shows user’s email and created records  
+- **Details Page** → `/catalog/:id` – Shows details; owners can edit or delete  
+- **Edit Record Page** → `/catalog/:id/edit` – Owners can update existing records  
+
+---
+
+## Data Validation
+
+- Angular’s built-in **form validation**  
+- Required fields, min/max length checks, and other constraints  
+
+---
+
+## Error Handling
+
+- Server errors return clear error messages  
+- Errors are displayed in the UI to guide the user  
+
+---
+
+## Tech Stack
+
+- **Frontend:** Angular, TypeScript  
+- **Backend:** Node.js, Express  
+- **Database:** MongoDB  
+
+---
+
+## Status
+
+The project is a work in progress and under development.
+
