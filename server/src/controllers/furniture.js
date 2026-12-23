@@ -40,7 +40,7 @@ router.get('/:id', preload(api), (req, res) => {
     res.json(res.locals.item);
 });
 
-router.put('/:id', preload(api), isOwner(), async (req, res) => {
+router.put('/:id', isAuth(), preload(api), isOwner(), async (req, res) => {
     try {
         const result = await api.updateById(res.locals.item, req.body);
         res.json(result);
