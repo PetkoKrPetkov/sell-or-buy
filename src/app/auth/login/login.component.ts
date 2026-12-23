@@ -18,8 +18,9 @@ export class LoginComponent {
 
     const { email, password } = form.value;
     
-    this.authService.login(email, password).subscribe(() => {
-      this.router.navigate(['/']);
+    this.authService.login(email, password).subscribe({
+      next: () => this.router.navigate(['/']),
+      error: (err) => console.error(err.message),
     });
     
   }

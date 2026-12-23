@@ -6,7 +6,8 @@ import {
   HttpRequest,
 } from '@angular/common/http';
 import { Injectable, Provider } from '@angular/core';
-import { Observable, catchError } from 'rxjs';
+import { Observable, catchError, throwError } from 'rxjs';
+import { AuthService } from './auth/auth-service.service';
 import { ErrorService } from './core/error/error.service';
 import { Router } from '@angular/router';
 
@@ -16,7 +17,11 @@ const apiURL: string = 'http://localhost:3030';
 class AppInterceptor implements HttpInterceptor {
   API = '/api';
 
-  constructor(private errorService: ErrorService, private router: Router) {}
+  constructor(
+    private errorService: ErrorService,
+    private authService: AuthService,
+    private router: Router
+  ) {}
 
   intercept(
     req: HttpRequest<any>,
@@ -33,12 +38,14 @@ class AppInterceptor implements HttpInterceptor {
     return next.handle(req).pipe(
       catchError((err) => {
         if (err.status == 401) {
+          // drop the stale session, otherwise LoggedInGuard blocks the login page
+          this.authService.logout();
           this.router.navigate(['/auth/login']);
         } else {
           this.errorService.setError(err);
           this.router.navigate(['/error']);
         }
-        return [err];
+        return throwError(() => err);
       })
     );
   }

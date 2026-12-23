@@ -40,8 +40,9 @@ export class CreateComponent {
         material,
         this._ownerId!,
         this.accessToken!
-      ).subscribe(() => {
-        this.router.navigate(['/'])
+      ).subscribe({
+        next: () => this.router.navigate(['/']),
+        error: (err) => console.error(err.message),
       });
     }
   }

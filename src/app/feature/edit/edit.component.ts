@@ -74,8 +74,9 @@ export class EditComponent implements OnInit {
           this.accessToken!,
           this.itemId!
         )
-        .subscribe(() => {
-          this.router.navigate(['/catalog/', this.itemId]);
+        .subscribe({
+          next: () => this.router.navigate(['/catalog/', this.itemId]),
+          error: (err) => console.error(err.message),
         });
     }
   }
