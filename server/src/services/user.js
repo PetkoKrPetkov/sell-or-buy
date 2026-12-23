@@ -12,9 +12,15 @@ if (!JWT_SECRET) {
     throw new Error('JWT_SECRET is not set. Copy .env.example to .env and set a value');
 }
 
+// match the whole address, ignoring case, with no special characters
+function emailPattern(email) {
+    const escaped = String(email).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    return new RegExp(`^${escaped}$`, 'i');
+}
+
 async function register(email, password) {
     // check if email is taken
-    const existing = await User.findOne({ email: new RegExp(`^${email}$`, 'i') });
+    const existing = await User.findOne({ email: emailPattern(email) });
 
     if (existing) {
         throw new Error('Email is taken');
@@ -36,7 +42,7 @@ async function register(email, password) {
 
 async function login(email, password) {
     // check if user exists
-    const user = await User.findOne({ email: new RegExp(`^${email}$`, 'i') });
+    const user = await User.findOne({ email: emailPattern(email) });
 
     if (!user) {
         throw new Error('Incorrect email or password');
