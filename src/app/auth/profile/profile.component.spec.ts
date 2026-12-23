@@ -1,6 +1,9 @@
+import { HttpClientTestingModule } from '@angular/common/http/testing';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { RouterTestingModule } from '@angular/router/testing';
 
 import { ProfileComponent } from './profile.component';
+import { AuthModule } from '../auth.module';
 
 describe('ProfileComponent', () => {
   let component: ProfileComponent;
@@ -8,7 +11,7 @@ describe('ProfileComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      declarations: [ProfileComponent]
+      imports: [AuthModule, HttpClientTestingModule, RouterTestingModule],
     });
     fixture = TestBed.createComponent(ProfileComponent);
     component = fixture.componentInstance;
