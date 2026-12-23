@@ -50,7 +50,7 @@ describe('AppInterceptor', () => {
   }
 
   it('should clear an expired session and open the login page on 401', () => {
-    localStorage.setItem(USER_KEY, JSON.stringify({ email: 'a@example.com' }));
+    localStorage.setItem(USER_KEY, JSON.stringify({ email: 'a@example.com', accessToken: 'expired' }));
     const auth = TestBed.inject(AuthService);
     expect(auth.isLogged).toBeTrue();
     const error = jasmine.createSpy('error');
@@ -64,5 +64,16 @@ describe('AppInterceptor', () => {
     expect(auth.isLogged).toBeFalse();
     expect(localStorage.getItem(USER_KEY)).toBeNull();
     expect(router.navigate).toHaveBeenCalledWith(['/auth/login']);
+  });
+
+  it('should not log the request, which holds passwords and tokens', () => {
+    const log = spyOn(console, 'log');
+
+    TestBed.inject(AuthService).login('a@example.com', 'secret').subscribe();
+    http
+      .expectOne('http://localhost:3030/users/login')
+      .flush({ email: 'a@example.com', accessToken: 'token' });
+
+    expect(log).not.toHaveBeenCalled();
   });
 });

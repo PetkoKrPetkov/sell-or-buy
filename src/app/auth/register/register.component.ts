@@ -49,6 +49,5 @@ export class RegisterComponent {
       next: () => this.router.navigate(['/auth/profile']),
       error: (err) => console.error(err.message),
     });
-    console.log(this.form.value);
   }
 }
