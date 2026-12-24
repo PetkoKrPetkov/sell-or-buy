@@ -45,9 +45,9 @@ export class RegisterComponent {
     if (password !== confirm_password) {
       return;
     }
-    this.authService.register(email!, password!).subscribe(() => {
-      this.router.navigate(['/auth/profile']);
+    this.authService.register(email!, password!).subscribe({
+      next: () => this.router.navigate(['/auth/profile']),
+      error: (err) => console.error(err.message),
     });
-    console.log(this.form.value);
   }
 }

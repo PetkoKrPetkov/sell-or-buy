@@ -13,8 +13,8 @@ export class ErrorComponent implements OnInit {
   ngOnInit(): void {
     this.errorService.apiError$.subscribe((err: any) => {
       console.log(err);
-      this.errorMsg = err?.message || '';
-      if(this.errorMsg) {
+      this.errorMsg = err?.error?.message || err?.message || '';
+      if(this.errorMsg && !err?.error?.message) {
         const errorMsgParts = this.errorMsg.split(':');
         this.errorMsg = errorMsgParts[errorMsgParts.length - 1].trim();
       }

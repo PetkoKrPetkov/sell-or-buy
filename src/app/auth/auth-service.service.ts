@@ -15,9 +15,19 @@ export class AuthService {
   }
 
   constructor(private http: HttpClient) {
-    const lsUser = localStorage.getItem(this.USER_KEY);
-    if (lsUser) {
-      this.user = JSON.parse(lsUser);
+    this.user = this.loadStoredUser();
+    if (!this.user) {
+      localStorage.removeItem(this.USER_KEY);
+    }
+  }
+
+  // older versions could store a failed login as the user, so check the entry
+  private loadStoredUser(): IAuthUser | undefined {
+    try {
+      const user = JSON.parse(localStorage.getItem(this.USER_KEY) || 'null');
+      return user?.accessToken && user?.email ? user : undefined;
+    } catch {
+      return undefined;
     }
   }
 

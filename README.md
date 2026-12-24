@@ -9,7 +9,7 @@ Provides authentication, CRUD functionalities, form validation, and error handli
 
 ## Installation
 
-Follow these steps to run the project locally:
+Follow these steps to run the project locally. Node.js 20.6 or newer is required.
 
 ### Server
 
@@ -21,24 +21,25 @@ Follow these steps to run the project locally:
     ```sh
     npm install
     ```
-3. Start the server:
+3. Copy `.env.example` to `.env` and set `JWT_SECRET` to your own random value:
+    ```sh
+    cp .env.example .env
+    ```
+4. Start the server (MongoDB must be running, see [Database](#database)):
     ```sh
     npm start
     ```
 
 ### Client
 
-1. Navigate to the client directory:
-    ```sh
-    cd client/sell-or-buy
-    ```
+1. Open a second terminal in the repository root, where the Angular app is.
 2. Install dependencies:
     ```sh
     npm install
     ```
 3. Start the client application:
     ```sh
-    ng serve
+    npm start
     ```
 The application will be available at [http://localhost:4200](http://localhost:4200).
 

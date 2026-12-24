@@ -1,4 +1,5 @@
 const api = require('../services/user');
+const { isAuth } = require('../middlewares/guards');
 
 const router = require('express').Router();
 
@@ -27,7 +28,7 @@ router.post('/login', async (req, res) => {
     }
 });
 
-router.get('/logout', (req, res) => {
+router.get('/logout', isAuth(), (req, res) => {
     api.logout(req.user.token);
     res.status(204).end();
 });
