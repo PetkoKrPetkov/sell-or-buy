@@ -1,97 +1,109 @@
-# Sell-or-Buy (Angular CRUD App)
+# Sell-or-Buy
 
-Full-stack web application built with **Angular**, **Node.js/Express**, and **MongoDB**.  
-Provides authentication, CRUD functionalities, form validation, and error handling.  
+A web app for sale listings: users register, publish an item with price, year, material and picture address, and edit or
+delete their own items. It is a study project from a course at SoftUni, written in March and April 2024 with Angular,
+Express and MongoDB. In December 2026 it got security fixes and tests.
 
-⚠️ *Note: The project is currently under development and not yet complete.*
+It is a learning exercise, not a finished product. It runs on your own computer only: the addresses of the database, the
+API and the client are fixed in the code. The code has no demo accounts and no sample items, so register your own user
+after the start.
 
----
+## Quick start
 
-## Installation
+You need:
 
-Follow these steps to run the project locally. Node.js 20.6 or newer is required.
+- Node.js 20.6 or newer
+- MongoDB running on `localhost:27017`. The app creates the database `sell-or-buy` itself.
 
-### Server
+```sh
+git clone https://github.com/PetkoKrPetkov/sell-or-buy.git
+cd sell-or-buy
+```
 
-1. Navigate to the server directory:
-    ```sh
-    cd server
-    ```
-2. Install dependencies:
-    ```sh
-    npm install
-    ```
-3. Copy `.env.example` to `.env` and set `JWT_SECRET` to your own random value:
-    ```sh
-    cp .env.example .env
-    ```
-4. Start the server (MongoDB must be running, see [Database](#database)):
-    ```sh
-    npm start
-    ```
+### 1. API (`server`, port 3030)
 
-### Client
+```sh
+cd server
+npm install
+cp .env.example .env
+```
 
-1. Open a second terminal in the repository root, where the Angular app is.
-2. Install dependencies:
-    ```sh
-    npm install
-    ```
-3. Start the client application:
-    ```sh
-    npm start
-    ```
-The application will be available at [http://localhost:4200](http://localhost:4200).
+Open `.env` and set `JWT_SECRET`, the only setting. This prints a random value:
 
-### Database
+```sh
+node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"
+```
 
-1. Make sure **MongoDB** is installed and running locally.  
-2. Default configuration expects:
-    ```sh
-    mongodb://localhost:27017
-    ```
+```sh
+npm start
+```
 
----
+The API prints `DB Ready` and `REST Service started on port 3030`. If MongoDB does not run, it prints
+`Error connecting to database` and stops.
 
-## Application Overview
+### 2. Client (repository root, port 4200)
 
-### Public Section (Unauthenticated Users)
-- **Home Page** → `/home-page`
-- **Login Page** → `/auth/login`
-- **Register Page** → `/auth/register`
+In a second terminal, from the root of the repository:
 
-### Private Section (Authenticated Users)
-- **Catalog Page** → `/catalog` – Displays all records  
-- **Create Record Page** → `/create` – Authenticated users can create a record  
-- **Profile Page** → `/auth/profile` – Shows user’s email and created records  
-- **Details Page** → `/catalog/:id` – Shows details; owners can edit or delete  
-- **Edit Record Page** → `/catalog/:id/edit` – Owners can update existing records  
+```sh
+npm install
+npm start
+```
 
----
+Open <http://localhost:4200>.
 
-## Data Validation
+## Pages
 
-- Angular’s built-in **form validation**  
-- Required fields, min/max length checks, and other constraints  
+| Address | Who | What |
+|---|---|---|
+| `/home-page` | everyone | the last four items |
+| `/auth/login`, `/auth/register` | guests | |
+| `/catalog` | logged in | all items |
+| `/catalog/:id` | logged in | one item; its owner sees edit and delete |
+| `/catalog/:id/edit` | logged in | edit form; the server accepts a change only from the owner |
+| `/create` | logged in | new item |
+| `/auth/profile` | logged in | your e-mail and your items |
 
----
+A guest who opens a page for logged-in users is sent to the home page.
 
-## Error Handling
+## Checks and errors
 
-- Server errors return clear error messages  
-- Errors are displayed in the UI to guide the user  
+- Login: both fields are required, the e-mail needs a valid form, the password at least 3 characters.
+- Register: all fields are required, the e-mail needs a valid form and the two passwords must be equal. There is no
+  minimum length, so a shorter password can be registered but not used in the login form.
+- Create and edit: all fields are required.
+- The server also checks that the year is between 1950 and 2050 and the price is at least 0.01.
+- An error from the server opens the page `/error` with its message. When the login is no longer valid, the login page
+  opens without a message.
 
----
+## Tests and build
 
-## Tech Stack
+| Where | Command | Result on 25.12.2026 |
+|---|---|---|
+| `server` | `npm test` | passes; needs no MongoDB |
+| root | `npm test` | passes; opens Chrome and keeps running. For one run without a window: `npx ng test --watch=false --browsers=ChromeHeadless` |
+| root | `npm run build` | passes, with a warning about the bundle size; the result is in `dist/sell-or-buy` |
 
-- **Frontend:** Angular, TypeScript  
-- **Backend:** Node.js, Express  
-- **Database:** MongoDB  
+The full app with a real MongoDB was not started for this check.
 
----
+## Known gaps
 
-## Status
+- Logout only clears the browser. The client does not call `/users/logout`, so the token stays valid until it expires
+  after one day. The server keeps its list of cancelled tokens in memory only.
+- The API gives all items to everyone (`GET /data/catalog`), also without login.
+- Delete works at once, without a question.
+- Some `console.log` calls remain in the client.
+- The addresses are fixed in the code: `server/index.js` (database, port 3030, allowed client address) and
+  `src/app/app.interceptor.ts` (address of the API). There is no deployment set-up.
+- Some files of the server are named `furniture`, after the exercise they come from. They handle the items.
+- The dependencies are old (Angular 16) and `npm audit` reports known vulnerabilities, also in the server.
 
-The project is a work in progress and under development.
+## Folders
 
+| Folder | Content |
+|---|---|
+| `src/app` | the Angular client: `auth`, `core` (header, footer, error), `feature` (pages), `shared` |
+| `server` | the API: Express, Mongoose, bcrypt, JSON Web Token |
+| `server/test` | tests of the API |
+
+The repository has no licence file.
