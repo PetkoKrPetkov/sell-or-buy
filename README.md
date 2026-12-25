@@ -39,7 +39,8 @@ npm start
 ```
 
 The API prints `DB Ready` and `REST Service started on port 3030`. If MongoDB does not run, it prints
-`Error connecting to database` and stops.
+`Error connecting to database` after about 30 seconds and nothing works. Stop it with Ctrl+C, start
+MongoDB and run `npm start` again.
 
 ### 2. Client (repository root, port 4200)
 
@@ -92,7 +93,9 @@ The full app with a real MongoDB was not started for this check.
   after one day. The server keeps its list of cancelled tokens in memory only.
 - The API gives all items to everyone (`GET /data/catalog`), also without login.
 - Delete works at once, without a question.
-- Some `console.log` calls remain in the client.
+- Some `console.log` calls remain in the client. They write form values and items to the browser console.
+- `angular.json` has the usage statistics of the Angular CLI turned on. `npx ng analytics disable` turns them off
+  in that file.
 - The addresses are fixed in the code: `server/index.js` (database, port 3030, allowed client address) and
   `src/app/app.interceptor.ts` (address of the API). There is no deployment set-up.
 - Some files of the server are named `furniture`, after the exercise they come from. They handle the items.
